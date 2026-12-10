@@ -1,7 +1,7 @@
 # Toyota Tacoma CUW archive
 
 This directory contains Tacoma CUW files shared by tonered in the
-[TacomaWorld ECU tune and failed emissions testing experience thread](https://www.tacomaworld.com/threads/ecu-tune-and-failed-emissions-testing-experience.818248/).
+[TacomaWorld ECU TSB update thread](https://www.tacomaworld.com/threads/ecu-tsb-update.562550/).
 
 The canonical/ directory contains the 11 numbered CUW updates associated
 with the Tacoma calibration IDs. The derived/ directory contains two
