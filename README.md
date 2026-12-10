@@ -39,6 +39,30 @@ BIN/
 
 ---
 
+## CUW packages
+
+Toyota distributes some calibration updates as a Calibration Update Wizard
+package with a `.cuw` extension. A CUW can contain more than one controller
+payload, so it is not the same thing as an individual ECM or TCM BIN file.
+This archive keeps the Tacoma CUWs under
+[`CUW/Toyota/Tacoma/`](CUW/Toyota/Tacoma/).
+
+Use the included offline utility to validate a CUW and unpack every attachment
+into individual BIN files:
+
+```bash
+python3 tools/cuw.py inspect "CUW/Toyota/Tacoma/canonical/T-0022-20 - 04B33.cuw"
+python3 tools/cuw.py decode \
+  "CUW/Toyota/Tacoma/canonical/T-0022-20 - 04B33.cuw" \
+  extracted/04B33
+```
+
+The decoder writes one BIN per CUW attachment. Dual-controller packages
+normally produce one ECM image and one TCM image. It performs the conversion
+offline and does not communicate with an ECU. The decoder and its
+transformation tables are in [`tools/cuw.py`](tools/cuw.py) and
+[`tools/toyota_gen2.py`](tools/toyota_gen2.py).
+
 ## Supported Vehicles
 
 Calibrations in this archive cover Toyota and Lexus vehicles including (but not limited to):
